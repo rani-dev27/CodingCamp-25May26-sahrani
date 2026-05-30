@@ -1,0 +1,44 @@
+let budget = 0;
+let totalExpense = 0;
+let expenses = [];
+
+function setBudget() {
+  budget = parseFloat(document.getElementById('budgetInput').value) || 0;
+  updateDisplay();
+}
+
+function addExpense() {
+  const item = document.getElementById('itemInput').value;
+  const amount = parseFloat(document.getElementById('amountInput').value);
+  
+  if (item && amount > 0) {
+    expenses.push({item, amount});
+    totalExpense += amount;
+    updateDisplay();
+    addToList(item, amount);
+    
+    document.getElementById('itemInput').value = '';
+    document.getElementById('amountInput').value = '';
+  } else {
+    alert('Isi nama & jumlah dengan benar!');
+  }
+}
+
+function updateDisplay() {
+  document.getElementById('budgetDisplay').innerText = budget.toLocaleString('id-ID');
+  document.getElementById('totalDisplay').innerText = totalExpense.toLocaleString('id-ID');
+  
+  const remaining = budget - totalExpense;
+  document.getElementById('remainingDisplay').innerText = remaining.toLocaleString('id-ID');
+  
+  const percent = budget > 0 ? (totalExpense / budget) * 100 : 0;
+  document.getElementById('progress').style.width = Math.min(percent, 100) + '%';
+  
+  document.getElementById('progress').style.background = percent > 100 ? '#dc3545' : '#28a745';
+}
+
+function addToList(item, amount) {
+  const li = document.createElement('li');
+  li.innerText = `${item} - Rp${amount.toLocaleString('id-ID')}`;
+  document.getElementById('expenseList').appendChild(li);
+}
