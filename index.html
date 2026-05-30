@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense & Budget Visualizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>💰 Budget Tracker</h1>
+    
+    <div class="card">
+      <label>Set Budget Bulanan:</label>
+      <input type="number" id="budgetInput" placeholder="Contoh: 500000">
+      <button onclick="setBudget()">Set Budget</button>
+    </div>
+
+    <div class="card">
+      <label>Nama Pengeluaran:</label>
+      <input type="text" id="itemInput" placeholder="Contoh: Makan siang">
+      
+      <label>Jumlah:</label>
+      <input type="number" id="amountInput" placeholder="Contoh: 25000">
+      <button onclick="addExpense()">Tambah</button>
+    </div>
+
+    <div class="summary">
+      <h2>Ringkasan</h2>
+      <p>Budget: Rp<span id="budgetDisplay">0</span></p>
+      <p>Total Pengeluaran: Rp<span id="totalDisplay">0</span></p>
+      <p><b>Sisa Budget: Rp<span id="remainingDisplay">0</span></b></p>
+      <div class="progress-bar">
+        <div id="progress" class="progress"></div>
+      </div>
+    </div>
+
+    <ul id="expenseList"></ul>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
